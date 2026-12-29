@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /petelka/demo/
+Sitemap: https://diminikhui.github.io/petelka/sitemap.xml

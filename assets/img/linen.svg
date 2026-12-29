@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="70" height="70" viewBox="0 0 70 70">
+ <defs>
+  <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(0)">
+   <path d="M.8 0v7M4.6 0v7M0 4h7M0 1h7" stroke="#985c18" stroke-opacity=".027" stroke-width=".92"/>
+   <path d="M.3 2h3m.6 3.2h3M3.3 3.4v3M6.5 0v3" stroke="#fff9db" stroke-opacity=".074" stroke-width=".9"/>
+  </pattern>
+ </defs>
+ <rect width="70" height="70" fill="url(#weave)"/>
+</svg>
