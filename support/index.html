@@ -54,8 +54,8 @@
     <aside class="paper-card" id="contact">
       <span class="sprite yarn" aria-hidden="true"></span>
       <h2>Как получить помощь</h2>
-      <div class="contact-slot" data-petelka-contact><p>Почта поддержки скоро появится здесь. А пока загляни в частые вопросы или сохрани описание проблемы.</p></div>
-      <a class="btn jade" href="#message"><svg class="i i-mail" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6q1 .8 2 0l8-6"/></svg>Составить черновик</a>
+      <div class="contact-slot" data-petelka-contact><p>Почта команды «Петельки»<br><a href="mailto:petelka.support@icloud.com">petelka.support@icloud.com</a></p></div>
+      <a class="btn jade" href="#message" data-with-mail hidden><svg class="i i-mail" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6q1 .8 2 0l8-6"/></svg>Составить черновик</a>
       <p class="tiny" data-with-mail hidden>По этому адресу можно задать и вопрос о конфиденциальности.</p>
     </aside>
     <div class="reading">
@@ -98,10 +98,10 @@
           <p>Запомни номер уровня. Закрой приложение и открой его снова. На сайте это начнёт пробную игру заново. Если ошибка повторится, опиши последний ход, модель устройства и версию системы. Личные данные указывать не нужно.</p>
         </details>
       </section>
-      <section class="compose" id="message" aria-labelledby="compose-title">
+      <section class="compose" id="message" data-with-mail hidden aria-labelledby="compose-title">
         <p class="kicker"><svg class="i i-mail" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 8 6q1 .8 2 0l8-6"/></svg> Команда «Петельки»</p>
         <h2 id="compose-title">Черновик обращения</h2>
-        <p>Опиши, что случилось, и скопируй текст. Он останется на твоём устройстве. Сайт ничего не отправляет.</p>
+        <p>Опиши, что случилось, и нажми «Открыть почту». Проверь письмо и отправь его в почтовом приложении. Если оно не открылось, скопируй текст и напиши нам вручную.</p>
         <div class="fields">
           <label>Где играешь?<select id="device"><option>В приложении на iPhone</option><option>В приложении на iPad</option><option>На сайте</option><option>Другое</option></select></label>
           <label>Номер уровня, если знаешь<input id="level" inputmode="numeric" autocomplete="off" maxlength="24" placeholder="Например, 6"></label>
