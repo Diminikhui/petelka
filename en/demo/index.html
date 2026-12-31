@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Kj9trYpmggBVysfY8ZRbSlnY7oKjFLR9I4j3Xvi/Tac='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxcYUhmTA1OOtkvHTFdgE7czaI2J6FcOWKPKx7hrVAw='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none';">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#165a57">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -6540,21 +6540,14 @@ function screen(v,mode,api){
       '<p class="note">'+Lang.f('regionBonus',{n:P.region})+'</p>'+
       button('close',Lang.t('К карте')),true,'daily');
   }
-  if(mode==='map'){if(Lang.current==='en'){
-    const rows=['First sweater','Cozy scarf','New colors','Ice','Golden key','Two belts'].map((name,k)=>{
+  if(mode==='map'){
+    const copy={"ru":["Первый свитер","Тёплый шарф","Новые цвета","Лёд","Золотой ключ","Две ленты","закрыто","Закончить прогулку","Готово","Прогресс на сайте доступен до закрытия демоверсии или перезагрузки страницы. Пройти её заново можно сколько угодно раз. Перенос в приложение не предусмотрен.","Все шесть вещей готовы. Петельке теперь тепло даже в снежных горах!","Первые 6 уровней"],"en":["First sweater","Cozy scarf","New colors","Ice","Golden key","Two belts","locked","Finish the walk","Finished","Demo progress lasts until you close the demo or reload the page. Play as often as you like. Demo progress does not carry over to the app.","All six outfits are ready. Now Petelka can stay warm even in the snowy mountains!","First 6 levels"],"es":["Primer jersey","Bufanda cálida","Nuevos colores","Hielo","Llave dorada","Dos cintas","bloqueado","Terminar el paseo","Completados","La demo se reinicia al cerrarla o recargar la página. Juega tantas veces como quieras. El progreso no pasa a la app.","¡Seis prendas listas! Petelka estará calentita hasta en las montañas nevadas.","Primeros 6 niveles"],"de":["Erster Pulli","Warmer Schal","Neue Farben","Eis","Goldener Schlüssel","Zwei Bänder","gesperrt","Spaziergang beenden","Geschafft","Beim Schließen der Demo oder Neuladen der Seite beginnt sie von vorn. Du kannst beliebig oft spielen. Der Fortschritt wird nicht in die App übertragen.","Alle sechs Teile sind fertig! Jetzt bleibt Petelka sogar im Schnee warm.","Erste 6 Level"],"fr":["Premier pull","Écharpe chaude","Nouvelles couleurs","Glace","Clé d’or","Deux tapis","verrouillé","Finir la balade","Terminés","Fermer la démo ou recharger la page efface la progression. Rejoue à volonté. La progression ne passe pas dans l’app.","Six tenues prêtes ! Petelka aura bien chaud même dans les sommets enneigés.","Les 6 premiers niveaux"],"it":["Primo maglione","Sciarpa calda","Nuovi colori","Ghiaccio","Chiave d’oro","Due nastri","bloccato","Termina il giro","Completati","Chiudendo la demo o ricaricando la pagina si ricomincia. Gioca quanto vuoi. I progressi non passano all’app.","Sei capi pronti! Petelka starà al caldo anche tra le montagne innevate.","Primi 6 livelli"],"pt-BR":["Primeiro suéter","Cachecol quentinho","Novas cores","Gelo","Chave dourada","Duas esteiras","bloqueada","Terminar passeio","Concluídas","Fechar a demo ou recarregar a página zera o progresso. Jogue quantas vezes quiser. O progresso não passa para o app.","Seis peças prontas! Petelka vai ficar quentinha até nas montanhas nevadas.","Primeiras 6 fases"],"ja":["初めてのセーター","あったかマフラー","新しい色","氷","金の鍵","2本のベルト","未開放","散歩を終える","クリア","体験版を閉じるかページを再読み込みすると最初に戻ります。何度でも遊べます。アプリへの引き継ぎはできません。","6着できたよ！これでペテルカは雪山でもぽかぽか。","最初の6レベル"],"zh-Hans":["第一件毛衣","暖围巾","新颜色","冰块","金钥匙","两条传送带","未解锁","结束漫步","已完成","关闭试玩版或刷新页面就会重置进度。可以不限次数重玩，进度不会转移到应用中。","六件衣服都织好了！就算到了雪山，佩缇卡也暖洋洋的。","前6关"],"ko":["첫 스웨터","따뜻한 목도리","새로운 색","얼음","황금 열쇠","벨트 두 개","잠김","산책 끝내기","완료","체험판을 닫거나 페이지를 새로고침하면 처음부터 시작해요. 몇 번이든 다시 할 수 있지만 진행 상황은 앱으로 옮겨지지 않아요.","옷 여섯 벌 완성! 페텔카는 눈 덮인 산에서도 따뜻할 거예요.","첫 6개 레벨"]}[Lang.current];
+    const rows=copy.slice(0,6).map((name,k)=>{
       const uid=START+k,ok=v.complete.has(uid),open=v.available(uid);
       const label=(k+1)+' · '+name+(ok?' ✓':'');
-      return open?button('demoLevel:'+uid,label,id!==uid):'<p class="demo-lock">'+label+' · locked</p>';
+      return open?button('demoLevel:'+uid,label,id!==uid):'<p class=demo-lock>'+label+' · '+copy[6]+'</p>';
     }).join('');
-    return sheet('Strawberry Forest','<p class="note">Levels left on this walk: '+(6-v.complete.size)+' of 6.</p>'+rows+'<p class="note">Closing the demo resets your progress.</p>'+button('close','Back',true));
-  }
-
-    const rows=['Первый свитер','Тёплый шарф','Новые цвета','Лёд','Золотой ключ','Две ленты'].map((name,k)=>{
-      const uid=START+k,ok=v.complete.has(uid),open=v.available(uid);
-      const label=(k+1)+' · '+name+(ok?' ✓':'');
-      return open?button('demoLevel:'+uid,label,id!==uid):'<p class="demo-lock">'+label+' · закрыто</p>';
-    }).join('');
-    return sheet('Земляничный лес','<p class="note">Шесть первых уровней. До конца прогулки осталось '+(6-v.complete.size)+' из 6.</p>'+rows+'<p class="note">После закрытия игры прогулка начнётся заново.</p>'+button('close','Назад',true));
+    return sheet(Lang.t('Земляничный лес'),'<p class=note>'+copy[8]+' '+v.complete.size+' / 6</p>'+rows+'<p class=note>'+copy[9]+'</p>'+button('close',Lang.t('Назад'),true));
   }
   if(mode==='team'){
     const members=trip?g.crew:[lead(g,id)];
@@ -6570,23 +6563,15 @@ function screen(v,mode,api){
       (trip&&g.deck.missions.some(q=>q.i>=0)?('<p class="note">'+Lang.t('Нажми на задание, чтобы найти лоток. Умение срабатывает, когда на стенде заполнены все оси.')+'</p>'):'')+
       button('close',Lang.t('К игре')),true,'team');
   }
-  if(mode==='won'){if(Lang.current==='en'){
+  if(mode==='won'){
+    const copy={"ru":["Закончить прогулку","Готово","Все шесть вещей готовы. Петельке теперь тепло даже в снежных горах!"],"en":["Finish the walk","Finished","All six outfits are ready. Now Petelka can stay warm even in the snowy mountains!"],"es":["Terminar el paseo","Completados","¡Seis prendas listas! Petelka estará calentita hasta en las montañas nevadas."],"de":["Spaziergang beenden","Geschafft","Alle sechs Teile sind fertig! Jetzt bleibt Petelka sogar im Schnee warm."],"fr":["Finir la balade","Terminés","Six tenues prêtes ! Petelka aura bien chaud même dans les sommets enneigés."],"it":["Termina il giro","Completati","Sei capi pronti! Petelka starà al caldo anche tra le montagne innevate."],"pt-BR":["Terminar passeio","Concluídas","Seis peças prontas! Petelka vai ficar quentinha até nas montanhas nevadas."],"ja":["散歩を終える","クリア","6着できたよ！これでペテルカは雪山でもぽかぽか。"],"zh-Hans":["结束漫步","已完成","六件衣服都织好了！就算到了雪山，佩缇卡也暖洋洋的。"],"ko":["산책 끝내기","완료","옷 여섯 벌 완성! 페텔카는 눈 덮인 산에서도 따뜻할 거예요."]}[Lang.current];
     const end=id===w.Patterns.length-1;
     const wear=v.settings.outfits[lead(g,id)]===id;
     return sheet(w.Atelier.item(level)[1],canvas('win',252,169,'dialog-art')+
-      '<p class="result">'+(end?'You did it! Meet 16 friends across 10 worlds in the full game.':'Knitted '+v.complete.size+' of 6 outfits')+'</p>'+
-      (end?button('demoEnd','Finish the walk'):button('demoLevel:'+(id+1),'Level '+(id-START+2)+' '+arrow))+
-      button('wearWin',wear?'Wearing ✓':w.Atelier.item(level)[2],true)+
-      pair(button('map','Map',true),button('reset','Play again',true)),false,'celebrate');
-  }
-
-    const end=id===w.Patterns.length-1;
-    const wear=v.settings.outfits[lead(g,id)]===id;
-    return sheet(w.Atelier.item(level)[1],canvas('win',252,169,'dialog-art')+
-      '<p class="result">'+(end?'Обе ленты справились! В полной игре тебя ждут 10 миров и 16 зверят.':'Готово '+v.complete.size+' из 6 вещей')+'</p>'+
-      (end?button('demoEnd','Закончить прогулку'):button('demoLevel:'+(id+1),'Уровень '+(id-START+2)+' '+arrow))+
-      button('wearWin',wear?'Надето ✓':w.Atelier.item(level)[2],true)+
-      pair(button('map','Карта',true),button('reset','Ещё раз',true)),false,'celebrate');
+      '<p class=result>'+(end?copy[2]:copy[1]+' '+v.complete.size+' / 6')+'</p>'+
+      (end?button('demoEnd',copy[0]):button('demoLevel:'+(id+1),Lang.f('levelNumber',{n:id-START+2})+' '+arrow))+
+      button('wearWin',wear?Lang.t('Надето ✓'):w.Atelier.item(level)[2],true)+
+      pair(button('map',Lang.t('Карта'),true),button('reset',Lang.t('Ещё раз'),true)),false,'celebrate');
   }
   if(mode==='orders'){
     const sections=g.tracks.map((r,t)=>{
@@ -7361,7 +7346,7 @@ function dialog(view,mode) {
       title=Lang.t('chooseLanguage');
       const current=Lang.current;
       body='<div class="languages" role="group" aria-label="'+Lang.t('language')+'">'+
-        ['ru','en'].map(code=>'<button type="button" data-do="lang:'+code+'" lang="'+code+'" aria-pressed="'+(code===current)+'">'+
+        Lang.codes.map(code=>'<button type="button" data-do="lang:'+code+'" lang="'+code+'" aria-pressed="'+(code===current)+'">'+
           '<span>'+Lang.names[code]+'</span><b aria-hidden="true">'+(code===current?'✓':'')+'</b></button>').join('')+
         '</div><p class="note">'+(view.saved?Lang.t('deviceOnly'):Lang.t('Хранилище недоступно. Прогресс останется только до закрытия страницы.'))+'</p>'+
         button('close',Lang.t('cancel'),true);
@@ -7984,7 +7969,7 @@ function actionDialog(action){
     if(id===state.index&&!state.game.done&&!state.game.stuck)resume();else start(id,true);return
   }
   if(key==='demoEnd'){
-    if(w.parent===w)location.href='../index.html';else w.parent.postMessage('petelka-demo-complete','*');return
+    if(w.parent===w)location.href=Lang.current==='ru'?'/?lang=ru':'/'+Lang.current.toLowerCase()+'/';else w.parent.postMessage('petelka-demo-complete','*');return
   }
   if(key==='languages'){
     show('languages','lang:'+Lang.current);

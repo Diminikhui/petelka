@@ -2,29 +2,30 @@
   'use strict';
   const page = document.documentElement;
   const key = 'petelka.site.language';
-  const path = location.pathname;
+  const codes = ['ru','en','es','de','fr','it','pt-BR','ja','zh-Hans','ko'];
+  const match = tag => codes.find(c => c.split('-')[0] === String(tag).toLowerCase().split(/[-_]/)[0]);
+  const browser = [...(navigator.languages || []),navigator.language].map(match).find(Boolean) || 'en';
+  const resolve = v => v === 'auto' ? browser : v;
+  const url = new URL(location.href);
+  const path = url.pathname;
   const missing = page.hasAttribute('data-missing');
   const current = page.lang;
-  const url = new URL(location.href);
+  const part = path.split('/')[1];
+  const prefix = codes.find(c => c !== 'ru' && c.toLowerCase() === part);
+  const rest = path.slice(prefix ? part.length + 2 : 1);
   const query = url.searchParams.get('lang');
-  const choice = ['ru','en','auto'].includes(query) ? query : null;
+  const choice = query === 'auto' ? query : match(query);
   let pref = 'auto', stored = true;
   try {
     if (choice === 'auto') localStorage.removeItem(key);
-    else if (choice) localStorage.setItem(key, choice);
-    const value = localStorage.getItem(key);
-    if (value === 'ru' || value === 'en') pref = value;
-  } catch { stored = false; pref = choice || 'auto'; }
-  const browser = /^ru(?:[-_]|$)/i.test(navigator.languages?.[0] || navigator.language || '') ? 'ru' : 'en';
-  const resolve = lang => lang === 'auto' ? browser : lang;
-  const lang = choice ? resolve(choice) : (current === 'en' || (missing && path.startsWith('/en/'))) ? 'en' : resolve(pref);
+    else if (choice) localStorage.setItem(key,choice);
+    pref = match(localStorage.getItem(key)) || 'auto';
+  } catch { stored = false; }
+  const lang = resolve(choice || prefix || pref);
   function target(value) {
     const next = new URL(location.href);
-    if (!missing) {
-      next.pathname = (resolve(value) === 'en' ? '/en/' : '/') + path.replace(/^\/(?:en\/)?/,'').replace(/index\.html$/,'');
-    } else if (value === 'auto' && path.startsWith('/en/')) {
-      next.pathname = path.slice(3);
-    }
+    const code = resolve(value);
+    if (!missing) next.pathname = (code === 'ru' ? '/' : '/'+code.toLowerCase()+'/') + rest.replace(/index\.html$/,'');
     next.searchParams.set('lang',value);
     return next;
   }
@@ -38,7 +39,7 @@
     url.searchParams.delete('lang');
     history.replaceState(history.state,'',url.href);
   }
-  if (missing && lang === 'en') page.lang='en';
+  if (missing) page.lang=lang;
   document.addEventListener('DOMContentLoaded',()=>{
     const picker=document.getElementById('language');
     if (!picker) return;

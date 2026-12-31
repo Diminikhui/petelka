@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; frame-src 'self'; media-src 'self'; object-src 'none'; form-action 'none'">
-  <script src="/assets/js/language.js"></script>
+  <script src="/assets/js/language.js?v=10"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Петелька — уютная головоломка с клубками</title>
   <meta name="theme-color" content="#fff5dd">
@@ -22,14 +22,22 @@
   <link rel="stylesheet" href="assets/css/wool.css">
   <link rel="stylesheet" href="assets/css/plush.css">
   <script defer src="site-config.js"></script>
-  <script defer src="assets/js/site.js"></script>
+  <script defer src="assets/js/site.js?v=10"></script>
   <script defer src="assets/js/home.js"></script><script defer src="assets/js/forest.js"></script><script defer src="assets/js/plush.js"></script>
   <link rel="canonical" href="https://petelka.polydevlabs.com/">
   <meta property="og:url" content="https://petelka.polydevlabs.com/">
 <link rel="alternate" hreflang="ru" href="https://petelka.polydevlabs.com/">
 <link rel="alternate" hreflang="en" href="https://petelka.polydevlabs.com/en/">
+<link rel="alternate" hreflang="es" href="https://petelka.polydevlabs.com/es/">
+<link rel="alternate" hreflang="de" href="https://petelka.polydevlabs.com/de/">
+<link rel="alternate" hreflang="fr" href="https://petelka.polydevlabs.com/fr/">
+<link rel="alternate" hreflang="it" href="https://petelka.polydevlabs.com/it/">
+<link rel="alternate" hreflang="pt-BR" href="https://petelka.polydevlabs.com/pt-br/">
+<link rel="alternate" hreflang="ja" href="https://petelka.polydevlabs.com/ja/">
+<link rel="alternate" hreflang="zh-Hans" href="https://petelka.polydevlabs.com/zh-hans/">
+<link rel="alternate" hreflang="ko" href="https://petelka.polydevlabs.com/ko/">
 <link rel="alternate" hreflang="x-default" href="https://petelka.polydevlabs.com/">
-<link rel="stylesheet" href="/assets/css/language.css"><noscript><style>.language-tag:has(select){display:none}</style></noscript></head>
+<link rel="stylesheet" href="/assets/css/language.css?v=10"><noscript><style>.language-tag{display:none}</style></noscript></head>
 <body class="home">
   <a class="skip" href="#content">Перейти к содержанию</a>
   <header class="topbar" id="top">
@@ -38,11 +46,11 @@
      <nav class="links" aria-label="По сайту" id="menu"><a href="#worlds">Миры</a><a href="#friends">Зверята</a><a href="#atelier">Мастерская</a><a href="#how">Об игре</a><a href="#gallery">Галерея</a>
       <a class="mobnav" href="support/">Поддержка</a><a class="mobnav" href="privacy/">Конфиденциальность</a>
      </nav>
-     <div class="header-actions"><div class="language-tag" title="Сменить язык"><span aria-hidden="true">RU</span><select id="language" aria-label="Язык сайта"><option lang="ru" value="ru" selected>Русский</option><option lang="en" value="en">English</option><option value="auto">Как в браузере</option></select></div><noscript><a class="language-tag" href="/en/">EN</a></noscript>
+     <div class="header-actions"><div class="language-tag" title="Язык сайта"><span aria-hidden="true">RU</span><select id="language" aria-label="Язык сайта"><option lang="ru" value="ru" selected>Русский</option><option lang="en" value="en">English</option><option lang="es" value="es">Español</option><option lang="de" value="de">Deutsch</option><option lang="fr" value="fr">Français</option><option lang="it" value="it">Italiano</option><option lang="pt-BR" value="pt-BR">Português (Brasil)</option><option lang="ja" value="ja">日本語</option><option lang="zh-Hans" value="zh-Hans">简体中文</option><option lang="ko" value="ko">한국어</option><option value="auto">Как в браузере</option></select></div><noscript><details class="manual"><summary>RU</summary><div><a lang="en" href="/en/">English</a> <a lang="es" href="/es/">Español</a> <a lang="de" href="/de/">Deutsch</a> <a lang="fr" href="/fr/">Français</a> <a lang="it" href="/it/">Italiano</a> <a lang="pt-BR" href="/pt-br/">Português (Brasil)</a> <a lang="ja" href="/ja/">日本語</a> <a lang="zh-Hans" href="/zh-hans/">简体中文</a> <a lang="ko" href="/ko/">한국어</a></div></details></noscript>
       <button type="button" class="time-toggle" title="Включить ночь" aria-label="Включить ночь" aria-pressed="false"><span class="mark moon" aria-hidden="true"></span><span class="mark sun" aria-hidden="true"></span></button>
       <button class="gift round" type="button" data-open="gift" aria-label="Подарок за три ромашки" title="Подарок за три ромашки"><span class="mark parcel" aria-hidden="true"></span><span class="counter" hidden>0</span></button>
       <a class="btn jade help" href="support/"><svg class="i i-headset" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v3M21 15q0 6-7 6"/><rect x="2" y="11" width="5.6" height="7.4" rx="2.4"/><rect x="16.4" y="11" width="5.6" height="7.4" rx="2.4"/><path d="M14 21h-2"/></svg>Поддержка</a>
-      <button class="hamburger round" aria-controls="menu" aria-expanded="false" type="button" aria-label="Меню"><svg class="i i-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"/></svg><svg class="i i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
+      <button data-label="Меню" data-close="Закрыть меню" class="hamburger round" aria-controls="menu" aria-expanded="false" type="button" aria-label="Меню"><svg class="i i-menu" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6h17M3.5 12h17M3.5 18h17"/></svg><svg class="i i-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
      </div>
     </div>
    </header>
