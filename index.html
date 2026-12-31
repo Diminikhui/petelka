@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; frame-src 'self'; media-src 'self'; object-src 'none'; form-action 'none'">
+  <script src="/assets/js/language.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Петелька — уютная головоломка с клубками</title>
   <meta name="theme-color" content="#fff5dd">
@@ -25,7 +26,10 @@
   <script defer src="assets/js/home.js"></script><script defer src="assets/js/forest.js"></script><script defer src="assets/js/plush.js"></script>
   <link rel="canonical" href="https://petelka.polydevlabs.com/">
   <meta property="og:url" content="https://petelka.polydevlabs.com/">
-</head>
+<link rel="alternate" hreflang="ru" href="https://petelka.polydevlabs.com/">
+<link rel="alternate" hreflang="en" href="https://petelka.polydevlabs.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://petelka.polydevlabs.com/">
+<link rel="stylesheet" href="/assets/css/language.css"><noscript><style>.language-tag:has(select){display:none}</style></noscript></head>
 <body class="home">
   <a class="skip" href="#content">Перейти к содержанию</a>
   <header class="topbar" id="top">
@@ -34,7 +38,7 @@
      <nav class="links" aria-label="По сайту" id="menu"><a href="#worlds">Миры</a><a href="#friends">Зверята</a><a href="#atelier">Мастерская</a><a href="#how">Об игре</a><a href="#gallery">Галерея</a>
       <a class="mobnav" href="support/">Поддержка</a><a class="mobnav" href="privacy/">Конфиденциальность</a>
      </nav>
-     <div class="header-actions">
+     <div class="header-actions"><div class="language-tag" title="Сменить язык"><span aria-hidden="true">RU</span><select id="language" aria-label="Язык сайта"><option lang="ru" value="ru" selected>Русский</option><option lang="en" value="en">English</option><option value="auto">Как в браузере</option></select></div><noscript><a class="language-tag" href="/en/">EN</a></noscript>
       <button type="button" class="time-toggle" title="Включить ночь" aria-label="Включить ночь" aria-pressed="false"><span class="mark moon" aria-hidden="true"></span><span class="mark sun" aria-hidden="true"></span></button>
       <button class="gift round" type="button" data-open="gift" aria-label="Подарок за три ромашки" title="Подарок за три ромашки"><span class="mark parcel" aria-hidden="true"></span><span class="counter" hidden>0</span></button>
       <a class="btn jade help" href="support/"><svg class="i i-headset" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v3M21 15q0 6-7 6"/><rect x="2" y="11" width="5.6" height="7.4" rx="2.4"/><rect x="16.4" y="11" width="5.6" height="7.4" rx="2.4"/><path d="M14 21h-2"/></svg>Поддержка</a>

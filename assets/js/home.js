@@ -47,6 +47,7 @@
   }
   function close(){if(modal.open)modal.close()}
   modal.addEventListener('close', ()=>{
+    if(modal.open)return;
     stop();
     document.documentElement.classList.remove('has-modal');
     if(giftTarget){

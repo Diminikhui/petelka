@@ -1,3 +1,4 @@
 User-agent: *
 Disallow: /demo/
+Disallow: /en/demo/
 Sitemap: https://petelka.polydevlabs.com/sitemap.xml

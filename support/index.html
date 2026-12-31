@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; frame-src 'self'; media-src 'self'; object-src 'none'; form-action 'none'">
+  <script src="/assets/js/language.js"></script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Поддержка игры «Петелька»</title>
   <meta name="theme-color" content="#fff5dd">
@@ -25,7 +26,10 @@
   
   <link rel="canonical" href="https://petelka.polydevlabs.com/support/">
   <meta property="og:url" content="https://petelka.polydevlabs.com/support/">
-</head>
+<link rel="alternate" hreflang="ru" href="https://petelka.polydevlabs.com/support/">
+<link rel="alternate" hreflang="en" href="https://petelka.polydevlabs.com/en/support/">
+<link rel="alternate" hreflang="x-default" href="https://petelka.polydevlabs.com/support/">
+<link rel="stylesheet" href="/assets/css/language.css"><noscript><style>.language-tag:has(select){display:none}</style></noscript></head>
 <body class="support">
   <a class="skip" href="#content">Перейти к содержанию</a>
   <header class="topbar" id="top">
@@ -34,7 +38,7 @@
      <nav class="links" aria-label="По сайту" id="menu"><a href="../#worlds">Миры</a><a href="../#friends">Зверята</a><a href="../#atelier">Мастерская</a><a href="../#how">Об игре</a><a href="../#gallery">Галерея</a>
       <a class="mobnav" href="../support/" aria-current="page">Поддержка</a><a class="mobnav" href="../privacy/">Конфиденциальность</a>
      </nav>
-     <div class="header-actions">
+     <div class="header-actions"><div class="language-tag" title="Сменить язык"><span aria-hidden="true">RU</span><select id="language" aria-label="Язык сайта"><option lang="ru" value="ru" selected>Русский</option><option lang="en" value="en">English</option><option value="auto">Как в браузере</option></select></div><noscript><a class="language-tag" href="/en/support/">EN</a></noscript>
       
       
       <a class="btn jade help" href="../support/" aria-current="page"><svg class="i i-headset" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v3M21 15q0 6-7 6"/><rect x="2" y="11" width="5.6" height="7.4" rx="2.4"/><rect x="16.4" y="11" width="5.6" height="7.4" rx="2.4"/><path d="M14 21h-2"/></svg>Поддержка</a>
@@ -76,7 +80,7 @@
           <p>Открой шестерёнку в правом верхнем углу. Скорости ×0,65 и ×0,85 замедляют ленту. Там же можно выключить звуки или включить метки цветов.</p>
         </details>
         <details><summary>Как поменять язык? <svg class="i i-plus" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
-          <p>В полной версии игры нажми на шестерёнку, затем на значок глобуса в первой строке. Выбери нужный язык по его названию. Прогресс и наряды сохранятся. Для смены языка интернет не нужен. Пробные уровни на сайте идут на русском.</p>
+          <p>В полной версии игры нажми на шестерёнку, затем на значок глобуса в первой строке. Выбери нужный язык по его названию. Прогресс и наряды сохранятся. Для смены языка интернет не нужен. На сайте язык определяется по браузеру. Его можно сменить вверху страницы. Демо открывается на языке страницы.</p>
         </details>
         <details><summary>Куда делась моя одежда? <svg class="i i-plus" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary>
           <p>В полной версии открой карту кнопкой с четырьмя квадратами, а затем мастерскую. В гардеробе выбери зверька и готовую вещь. После победы наряд можно примерить сразу на экране результата.</p>

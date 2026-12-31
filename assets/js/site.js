@@ -18,7 +18,7 @@
   const button = $('.hamburger'), menu = $('#menu');
   function openMenu(on) {
     button.setAttribute('aria-expanded', String(on));
-    button.setAttribute('aria-label', on ? 'Закрыть меню' : 'Меню');
+    button.setAttribute('aria-label', document.documentElement.lang==='en' ? (on?'Close menu':'Menu') : (on?'Закрыть меню':'Меню'));
     menu.classList.toggle('expanded', on);
   }
   button.addEventListener('click', () => openMenu(button.getAttribute('aria-expanded') !== 'true'));

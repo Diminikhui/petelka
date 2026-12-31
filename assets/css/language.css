@@ -1,0 +1,46 @@
+.language-tag{display:inline-flex;position:relative;align-items:center;color:#164e43;flex-shrink:0;border-radius:20px;box-shadow:0 3px 0 #bb7e3d,0 5px 8px #60300c21;background:#ffedc1 var(--grain);border:2px solid #fff9db}
+.language-tag:after{content:"";position:absolute;inset:2px;border-radius:inherit;border:1px dashed #aa6d2d88;pointer-events:none}
+.language-tag select,.language-tag a{position:relative;z-index:1;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;color:inherit;border:none;border-radius:inherit;font:1000 14px/1 Nunito,system-ui,sans-serif;letter-spacing:.025em;width:51px;height:36px;padding:0 0 0 9px}
+.language-tag a{display:grid;place-items:center;padding:0;text-decoration:none}
+.language-tag:has(select):before{content:"";position:absolute;right:9px;top:14px;width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0}
+.language-tag select:focus-visible{outline-offset:3px}
+.language-tag option{font-size:16px;background:#fff5da;color:#154f49}
+html[lang=en] .hero h1 img{filter:drop-shadow(0 5px 2px #4e291a99)}
+html[lang=en] .privacy h1{font-size:clamp(38px,6.6vw,78px)}
+html[lang=en] .tx-help{max-width:400px}
+html[lang=en] .stats dt{white-space:nowrap}
+@media(min-width:851px) and (max-width:1230px){
+  .header-inner{gap:7px;width:96%}
+  .header-inner .brand{font-size:2.33vw}
+  .header-inner .links{font-size:1.55vw;gap:1.4vw}
+  .header-inner .header-actions{gap:5px}
+  .header-inner .header-actions .help{font-size:1.55vw;padding-inline:.83em}
+}
+@media(max-width:480px){
+  .header-actions{gap:4px}
+  .header-inner .brand{font-size:min(6.1vw,25px)}
+  .language-tag select{font-size:13px;width:46px;padding-left:8px;height:34px}
+  .language-tag:has(select):before{right:8px;top:13px}
+}
+@media(max-width:387px){
+  .header-inner .brand .yarn{display:none}
+  .header-inner .brand{font-size:6.7vw}
+  .header-inner .header-actions{gap:3px}
+  .header-inner .header-actions .round.hamburger{margin-left:0}
+}
+@media(max-width:340px){.header-inner .brand{font-size:6.1vw}}
+.language-tag span{position:absolute;left:10px;font:1000 14px/1 Nunito,system-ui,sans-serif}
+.language-tag select{opacity:0}
+.language-tag:focus-within{outline:3px solid #d87814;outline-offset:3px}
+noscript a.language-tag{padding:9px}
+@media(max-width:480px){.language-tag span{left:8px;font-size:13px}}
+.language-tag select{min-height:0}
+.language-tag:has(select):before{top:50%;margin-top:-5px}
+html[lang=en] .header-actions .language-tag span{font-family:Nunito,system-ui,sans-serif}
+html[lang=en] .tx-mail2{max-width:100%}
+html[lang=en] .hero h1 img{aspect-ratio:1754 / 537}
+@media(max-width:375px){html[lang=en] .stats dd{font-size:clamp(11px,3.55vw,14px)}}
+/* Keep animated wool and flex items inside the page as tablet breakpoints change. */
+.home main{overflow-x:clip}
+.home :is(.gallery,.mail-room,.walkthrough,.mail-copy,.meet) {min-width:0}
+.home .yarn-text{min-width:0}
