@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uxcYUhmTA1OOtkvHTFdgE7czaI2J6FcOWKPKx7hrVAw='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lbg+FOMCvvi29v1VyAmNRkQwz0Lc1hU4ruXjM6fAaoU='; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none';">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
   <meta name="theme-color" content="#165a57">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -7969,7 +7969,7 @@ function actionDialog(action){
     if(id===state.index&&!state.game.done&&!state.game.stuck)resume();else start(id,true);return
   }
   if(key==='demoEnd'){
-    if(w.parent===w)location.href=Lang.current==='ru'?'/?lang=ru':'/'+Lang.current.toLowerCase()+'/';else w.parent.postMessage('petelka-demo-complete','*');return
+    if(w.parent===w)location.href='/'+Lang.current.toLowerCase()+'/';else w.parent.postMessage('petelka-demo-complete','*');return
   }
   if(key==='languages'){
     show('languages','lang:'+Lang.current);

@@ -26,8 +26,9 @@
 .numbers:after{top:calc(10px + .8vw);border-top-width:1.5px}
 .stats{padding-top:clamp(37px,3.3vw,60px)}
 .numbers.entered .stats .sprite,.numbers.entered .stat-lamb{animation:appear .38s ease}
-.btn:after,.round:after,.pin b:after,.spot:after,.cushion:before,.friends:after,.page-hero:before{content:"";position:absolute;inset:0;background:var(--knitting) repeat center/133px;mix-blend-mode:multiply;opacity:.62;z-index:-1;border-radius:inherit;pointer-events:none}
-.btn:after,.round:after{background-size:120px;opacity:.73;box-shadow:inset 0 0 0 2px #fff3f1a8}
+.btn:after,.round:after,.pin b:after,.spot:after,.cushion:before,.friends:after,.page-hero:before{content:"";position:absolute;inset:0;background:var(--knitting) repeat center/133px;opacity:.24;z-index:-1;border-radius:inherit;pointer-events:none}
+.btn:after,.round:after{background-size:120px;opacity:.16;box-shadow:inset 0 0 0 2px #fff3f1}
+.btn.coral:after,.btn.jade:after{filter:contrast(1.5) brightness(.66)}
 .btn.coral,.btn.jade{--thread:#ffedc8a9;--glint:#fffae5ce}
 .btn .i,.btn{font-weight:1000}
 .btn.butter{--top:#fffbea;--mid:#fff3cb;--base:#ffdf92}
@@ -49,10 +50,10 @@
 .kicker{font-size:clamp(16px,1.5vw,21px);text-transform:none;letter-spacing:-.025em;font-weight:650;margin-bottom:12px}
 .tutorial .kicker{color:#ae5d1f}
 .friends .kicker{color:#ffdc88}
-.page-hero:before,.friends:after{opacity:.42;mix-blend-mode:soft-light;background-size:165px}
+.page-hero:before,.friends:after{opacity:.09;background-size:165px}
 .page-hero h1{letter-spacing:-.055em;line-height:1.08;text-shadow:0 4px 0 #00302987}
 .privacy h1{font-size:clamp(35px,4.77vw,68px);font-family:Nunito,sans-serif;font-weight:1000}
-.spot:after,.cushion:before{opacity:.66;background-size:180px}
+.spot:after,.cushion:before{opacity:.27;background-size:180px}
 .page-hero .mascot{z-index:0;pointer-events:none}
 .home{background-image:linear-gradient(#fff9eafb,#fff5dfec),var(--knitting);background-size:auto,142px}
 .home .hero{transition:background .6s}
@@ -213,7 +214,7 @@
 .skeins button{font-weight:900;font-size:clamp(15px,1.3vw,19px);line-height:1.19;display:grid;justify-items:center;gap:10px}
 .skeins button span{display:block;position:relative;isolation:isolate;width:clamp(61px,6.4vw,96px);aspect-ratio:1;border:3px solid #d4974e;box-shadow:0 3px 0 #b27739,inset 0 3px 8px #b85b1d5e;background:#ffe4a6;border-radius:50%;transition:scale .22s var(--ease)}
 .skeins span:before{content:"";position:absolute;inset:4%;border-radius:50%;background:var(--color,#ff5b56);mask:url(../img/ball.webp) center/contain no-repeat;-webkit-mask:url(../img/ball.webp) center/contain no-repeat}
-.skeins span:after{content:"";position:absolute;inset:4%;background:url(../img/ball.webp) center/contain no-repeat;mix-blend-mode:multiply;filter:brightness(1.22) contrast(1.2)}
+.skeins span:after{content:"";position:absolute;inset:4%;background:url(../img/ball.webp) center/contain no-repeat;opacity:.38;filter:contrast(1.25)}
 [data-color=snow]{--color:#60cbff}
 [data-color=flowers]{--color:#a1db45}
 .skeins button[aria-pressed=true] span{border-color:#0f7f6d;box-shadow:0 0 0 3px #fff9db,0 0 0 6px #2c9b80,0 7px 9px #1159425c}

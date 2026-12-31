@@ -31,7 +31,7 @@ h1:has(.yarn-text) .yarn-text,h2:has(.yarn-text) .yarn-text{display:block}
 .wander:before{inset:.21em;border-width:.087em}
 .loop-arrow{width:2.15em;height:1.13em;filter:drop-shadow(0 2px 0 #96261370);transition:transform .35s var(--ease)}
 .wander:hover .loop-arrow{transform:rotate(-9deg) translateX(.2em)}
-.wander:after{background-size:140px!important;opacity:.76!important}
+.hero .wander:after{background-size:140px;opacity:.19}
 .hero h1 img{animation:quilt-in .78s var(--button-spring) both}
 @keyframes quilt-in{from{transform:translateY(-8%) rotate(-2.5deg);opacity:.2}to{transform:none;opacity:1}}
 .hero .go-down{bottom:2.3%;font-size:clamp(20px,2vw,32px)}

@@ -11,21 +11,23 @@
   const missing = page.hasAttribute('data-missing');
   const current = page.lang;
   const part = path.split('/')[1];
-  const prefix = codes.find(c => c !== 'ru' && c.toLowerCase() === part);
+  const prefix = codes.find(c => c.toLowerCase() === part);
   const rest = path.slice(prefix ? part.length + 2 : 1);
   const query = url.searchParams.get('lang');
   const choice = query === 'auto' ? query : match(query);
-  let pref = 'auto', stored = true;
+  let pref = 'en', stored = true;
   try {
-    if (choice === 'auto') localStorage.removeItem(key);
+    if (choice === 'en') localStorage.removeItem(key);
     else if (choice) localStorage.setItem(key,choice);
-    pref = match(localStorage.getItem(key)) || 'auto';
+    const saved = localStorage.getItem(key);
+    pref = saved === 'auto' ? saved : match(saved) || 'en';
   } catch { stored = false; }
   const lang = resolve(choice || prefix || pref);
+  const selected = (choice || pref) === 'auto' && lang === browser ? 'auto' : lang;
   function target(value) {
     const next = new URL(location.href);
     const code = resolve(value);
-    if (!missing) next.pathname = (code === 'ru' ? '/' : '/'+code.toLowerCase()+'/') + rest.replace(/index\.html$/,'');
+    if (!missing) next.pathname = (code === 'en' ? '/' : '/'+code.toLowerCase()+'/') + rest.replace(/index\.html$/,'');
     next.searchParams.set('lang',value);
     return next;
   }
@@ -43,14 +45,14 @@
   document.addEventListener('DOMContentLoaded',()=>{
     const picker=document.getElementById('language');
     if (!picker) return;
-    if (!stored && lang==='ru') {
+    if (!stored && lang==='en') {
       document.querySelectorAll('a[href]').forEach(a=>{
         if(a.origin!==location.origin || a.getAttribute('href').startsWith('#') || !/^\/(support\/|privacy\/)?$/.test(a.pathname))return;
-        const u=new URL(a.href);u.searchParams.set('lang','ru');a.href=u;
+        const u=new URL(a.href);u.searchParams.set('lang','en');a.href=u;
       });
     }
-    picker.value=lang;
+    picker.value=selected;
     picker.addEventListener('change',()=>location.assign(target(picker.value).href));
-    window.addEventListener('pageshow',()=>picker.value=lang);
+    window.addEventListener('pageshow',()=>picker.value=selected);
   });
 })();

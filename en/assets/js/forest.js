@@ -62,7 +62,7 @@
   let desired='berry';
   skeins.forEach(b=>b.addEventListener('click',async()=>{
     const k=desired=b.dataset.color;
-    const file='assets/img/postcard-'+k+'.jpg';
+    const file='/en/assets/img/postcard-'+k+'.jpg';
     const candidate=new Image();candidate.src=file;
     skeins.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)));
     burst(b.querySelector('span'),'rollink');

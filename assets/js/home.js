@@ -37,11 +37,11 @@
       frame=document.createElement('iframe');
       frame.title='Петелька. Первые шесть уровней';
       frame.setAttribute('referrerpolicy','no-referrer');
-      frame.src='demo/index.html';
+      frame.src='/demo/?lang='+document.documentElement.lang;
       play.append(frame);
     }
     if(mode==='video'){
-      video.src='assets/sweater.mp4';video.play().catch(()=>{});
+      video.src='/assets/sweater.mp4';video.play().catch(()=>{});
     }
     if(mode==='gift')updateGift();
   }
@@ -138,7 +138,7 @@
   });
   all('[data-step]').forEach(btn=>btn.addEventListener('click',()=>{
     all('[data-step]').forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
-    const pic=$('#sample');pic.src='assets/shots/'+btn.dataset.step+'.webp';pic.alt=btn.dataset.alt;animate(pic,'appear');
+    const pic=$('#sample');pic.src='/assets/shots/'+btn.dataset.step+'.webp';pic.alt=btn.dataset.alt;animate(pic,'appear');
     const rectangle=pic.getBoundingClientRect();
     if(rectangle.bottom<innerHeight*.28)pic.scrollIntoView({block:'center',behavior:scrollMode()});
   }));
